@@ -79,7 +79,7 @@ The site presents three services. **Ivan writes the service copy (deliverables, 
 
 **Header navigation (in this order):** Home · Services · About · My Work · Contact. The right side holds **Book a Call ↗** (to `/contact`, and hidden on that page).
 - Services, About and My Work scroll to their sections on the home page (`/#services`, `/#about`, `/#work`).
-- The logo (two grains) links to `/`.
+- The logo (the IZ monogram) links to `/`.
 
 **Footer:** logo, nav links repeated, email address, LinkedIn and GitHub with their icons, © year. No Book a Call link, since the final CTA sits right above it.
 

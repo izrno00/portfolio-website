@@ -1,0 +1,17 @@
+---
+// TEMPORARY: final CTA decoration preview. Delete once an option is chosen.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Container from '../components/ui/Container.astro';
+import FinalCta from '../components/layout/FinalCta.astro';
+---
+
+<BaseLayout title="Final CTA preview" description="Temporary final CTA decoration preview.">
+  <Container class="py-16">
+    <h1 class="text-h2">Final CTA: option 1, one large mark</h1>
+  </Container>
+  <FinalCta decor="mark" />
+  <Container class="py-16">
+    <h2 class="text-h2">Final CTA: option 2, I and Z split</h2>
+  </Container>
+  <FinalCta decor="split" />
+</BaseLayout>

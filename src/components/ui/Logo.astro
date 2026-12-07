@@ -1,5 +1,18 @@
-{/* Two grains: "zrno" means grain. Takes the surrounding text color. */}
-<svg aria-hidden="true" viewBox="0 0 32 32" fill="currentColor" class="size-7 shrink-0">
-  <path d="M14.94 7.54A22.37 22.37 0 0 1 2.19 29.62A1.49 1.49 0 0 1 0.07 28.39A22.37 22.37 0 0 1 12.82 6.32A1.49 1.49 0 0 1 14.94 7.54Z"></path>
-  <path d="M31.93 3.61A22.37 22.37 0 0 1 19.18 25.68A1.49 1.49 0 0 1 17.06 24.46A22.37 22.37 0 0 1 29.81 2.38A1.49 1.49 0 0 1 31.93 3.61Z"></path>
+---
+import { logo } from '../../lib/logo';
+
+interface Props {
+  /** Sizing and fill classes. Defaults to the 24px header/footer size in the text color. */
+  class?: string;
+  /** Draw only one letter, e.g. for decoration */
+  part?: 'i' | 'z';
+}
+const { class: className = 'size-6', part } = Astro.props;
+const viewBox = part ? logo[part].viewBox : logo.viewBox;
+const paths = part ? [logo[part].d] : [logo.i.d, logo.z.d];
+---
+
+{/* The IZ monogram. Takes the surrounding text color unless a fill class is given. */}
+<svg aria-hidden="true" viewBox={viewBox} fill="currentColor" class:list={['shrink-0', className]}>
+  {paths.map((d) => <path d={d} />)}
 </svg>

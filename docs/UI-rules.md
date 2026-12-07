@@ -11,7 +11,7 @@ The reference is the hero screenshot Ivan provided: a light grey page, a large h
 ## 1. Design principles
 
 1. **Monochrome.** Four colors, no accent color. Hierarchy comes from size, weight and spacing, never from color.
-2. **Typography first.** Big, semi-bold headlines do the visual work. No decorative illustrations, gradients, blobs or patterns. The only exception is the pale logo grain on service cards (§6.4) and the final CTA (§6.8).
+2. **Typography first.** Big, semi-bold headlines do the visual work. No decorative illustrations, gradients, blobs or patterns. The only exceptions are the pale circle on service cards (§6.4) and the pale logo decoration in the final CTA (§6.8).
 3. **Generous whitespace.** When unsure, add space. Sections breathe.
 4. **Quiet UI, loud content.** Nav and labels are small and understated so headlines and work visuals stand out.
 5. **One clear action per view.** "Book a Call" is the primary action. Don't compete with it.
@@ -31,7 +31,7 @@ The reference is the hero screenshot Ivan provided: a light grey page, a large h
 | `white` | `#FFFFFF` | `bg-white`, `text-white` | Cards, alternate sections, text on `bg-primary` |
 
 - **MUST NOT** use any other color in the UI: no Tailwind palette colors (`gray-500`, `blue-600`), no arbitrary hex (`text-[#333]`).
-- Borders and dividers: `border-primary/10` (hairline) or `border-secondary/40`. Opacity variants of the tokens are fine for **borders, lines, the logo grains and the booking panel's days (§6.9) only**.
+- Borders and dividers: `border-primary/10` (hairline) or `border-secondary/40`. Opacity variants of the tokens are fine for **borders, lines, the service card circle, the final CTA's logo decoration and the booking panel's days (§6.9) only**.
 - **The only exceptions:** case study imagery and the Google Meet icon in the booking panel are shown in **full color**.
 - Error states in forms use `primary` plus an icon or text (e.g. "⚠ Please enter a valid email"), not red.
 
@@ -226,7 +226,7 @@ Taken from the reference: a thin vertical strip on the far left of the hero.
 
 ### 6.1 Header
 - Height about 72–88px, transparent over `bg-tertiary`, **not** sticky by default (a sticky header that hides on scroll down and shows on scroll up is allowed in M8).
-- Left: the logo (`Logo.astro`, two solid grains because "zrno" means grain; 28px, one color, no hover effect, links to `/`), then nav links with `gap-8`.
+- Left: the logo (`Logo.astro`, the IZ monogram: custom geometric letters with sharp corners, the top of the I cut at the angle of the Z's diagonal; 24px, one color, no hover effect, links to `/`), then nav links with `gap-8`. Its paths live in `src/lib/logo.ts`; `public/favicon.svg` and `public/favicon.ico` are drawn from the same paths, so update all three together.
 - Nav links: `text-small font-medium text-primary`, underline on hover (see §6.2). Mark the current page with `aria-current="page"` and a permanent underline.
 - Right: **"Book a call ↗"** underlined text link to `/contact`. Hidden on the contact page.
 - Mobile (`< md`): logo + "Menu" text button. The menu opens a full-screen `bg-tertiary` overlay with large (`text-h2`) stacked links and Book a Call at the bottom. Locks body scroll; Esc closes it; focus is trapped.
@@ -255,7 +255,7 @@ Only two styles:
 ### 6.4 Cards (case study cards, service items)
 - Case study card (`CaseStudyCards.astro`): no box. Full-color cover (`16/10`, hairline border, `rounded-2xl`) → uppercase `text-small` eyebrow ("CATEGORY · PROJECT") → `text-h5` outcome headline (the card's `h3`) → `text-body` subtitle (`summary`) → "Read case study →". The whole card is the link. From `lg` up the cards share rows (CSS subgrid), so eyebrows, headlines and subtitles line up across cards.
 - Hover: the cover is a full-length screenshot of the project's landing page. It scrolls to the end and stops there, then returns quickly when the cursor leaves. "Read case study" underlines. **No shadows, no lift.** Touch screens show only the top of the page.
-- Service cards (`ServicesOverview.astro`): `bg-white`, hairline border, `rounded-2xl`. Each has a line icon, number (`01`), service name, title, summary and outlined tags. A pale grain from the logo sits in the top-right corner and turns slightly on hover. No link until the Services page exists.
+- Service cards (`ServicesOverview.astro`): `bg-white`, hairline border, `rounded-2xl`. Each has a line icon, number (`01`), service name, title, summary and outlined tags. A pale circle (`bg-primary/5`) sits in the top-right corner, cropped by the card, and grows slightly on hover. No link until the Services page exists.
 - If a card needs a surface, use `bg-white` on a `bg-tertiary` section. Max one level of nesting.
 
 ### 6.5 Forms
