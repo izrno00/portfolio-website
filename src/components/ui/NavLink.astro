@@ -1,0 +1,14 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = Omit<HTMLAttributes<'a'>, 'class'>;
+const isExternal = Astro.props.href?.toString().startsWith('http');
+---
+
+<a
+  target={isExternal ? '_blank' : undefined}
+  rel={isExternal ? 'noopener' : undefined}
+  {...Astro.props}
+  class="inline-flex min-h-11 items-center text-small font-medium underline decoration-transparent decoration-1 underline-offset-4 transition-[text-decoration-color] duration-200 hover:decoration-primary aria-[current=page]:decoration-primary"
+  ><slot />{isExternal && <span class="sr-only">&nbsp;(opens in new tab)</span>}</a
+>

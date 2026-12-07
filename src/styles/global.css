@@ -1,0 +1,89 @@
+@import "tailwindcss";
+@import "@fontsource-variable/montserrat";
+
+@theme {
+  /* Colors */
+  --color-primary: #222222;
+  --color-secondary: #7b7b7b;
+  --color-tertiary: #f8f8f8;
+  --color-white: #ffffff;
+
+  /* Font */
+  --font-sans: "Montserrat Variable", "Montserrat", ui-sans-serif, system-ui, sans-serif;
+
+  /* Type scale (ratio 1.25). Headings reach full size at 1024px and shrink toward phones. */
+  --text-h1: clamp(2.5rem, 1.74rem + 3.25vw, 3.815rem);
+  --text-h1--line-height: 1.1;
+  --text-h1--letter-spacing: -0.03em;
+  --text-h1--font-weight: 600;
+
+  /* Home hero headline: h1 size from 1440px up, smaller below so two lines fit beside the portrait */
+  --text-hero: clamp(2.5rem, 5.66vw - 1.27rem, 3.815rem);
+  --text-hero--line-height: 1.1;
+  --text-hero--letter-spacing: -0.03em;
+  --text-hero--font-weight: 600;
+
+  --text-h2: clamp(2.177rem, 1.67rem + 2.16vw, 3.052rem);
+  --text-h2--line-height: 1.15;
+  --text-h2--letter-spacing: -0.03em;
+  --text-h2--font-weight: 600;
+
+  --text-h3: clamp(1.895rem, 1.58rem + 1.35vw, 2.441rem);
+  --text-h3--line-height: 1.2;
+  --text-h3--letter-spacing: -0.02em;
+  --text-h3--font-weight: 600;
+
+  --text-h4: clamp(1.65rem, 1.47rem + 0.76vw, 1.953rem);
+  --text-h4--line-height: 1.25;
+  --text-h4--letter-spacing: -0.02em;
+  --text-h4--font-weight: 600;
+
+  --text-h5: clamp(1.436rem, 1.36rem + 0.32vw, 1.563rem);
+  --text-h5--line-height: 1.3;
+  --text-h5--letter-spacing: -0.01em;
+  --text-h5--font-weight: 600;
+
+  --text-h6: 1.25rem;
+  --text-h6--line-height: 1.4;
+  --text-h6--letter-spacing: -0.01em;
+  --text-h6--font-weight: 600;
+
+  --text-body: 1rem;
+  --text-body--line-height: 1.7;
+
+  --text-small: 0.8rem;
+  --text-small--line-height: 1.5;
+
+  --text-caption: 0.64rem;
+  --text-caption--line-height: 1.4;
+  --text-caption--letter-spacing: 0.02em;
+
+  /* Motion */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-rise: rise 600ms var(--ease-out-soft) backwards;
+  --animate-fade: fade 800ms var(--ease-out-soft) backwards;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+  }
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
+  }
+}
+
+@layer base {
+  html {
+    @apply bg-tertiary text-primary antialiased motion-safe:scroll-smooth;
+  }
+  ::selection {
+    @apply bg-primary text-white;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-4 outline-primary;
+  }
+}

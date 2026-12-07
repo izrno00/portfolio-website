@@ -1,0 +1,84 @@
+---
+import Booking from '../components/contact/Booking.astro';
+import Arrow from '../components/ui/Arrow.astro';
+import ContactIcon from '../components/ui/ContactIcon.astro';
+import Container from '../components/ui/Container.astro';
+import { site } from '../config/site';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const steps = [
+  'Pick a day and time that work for you.',
+  'We talk through your business, the problem and your goals.',
+  'We decide together if a project makes sense.',
+];
+const messageLinks = site.contact.filter(({ icon }) => icon !== 'github');
+const contactLink = 'group inline-flex min-h-11 items-center gap-2 text-body font-medium';
+const contactLabel = 'underline decoration-1 underline-offset-4 group-hover:decoration-2';
+---
+
+<BaseLayout
+  title="Book a free strategy call | Ivan Zrno"
+  description="Pick a time for a free 30-minute call about your website or software project."
+>
+  {/* From lg up the booking panel sits beside the text. On smaller screens it comes right after the intro. */}
+  <Container
+    class="mx-auto grid max-w-316 gap-x-6 gap-y-12 pt-6 pb-24 md:pt-16 md:pb-32 lg:grid-cols-12 lg:grid-rows-[auto_1fr]"
+  >
+    <div class="lg:col-span-6 lg:pr-6">
+      <h1 class="text-h1">
+        <span class="block">Book a free</span>{' '}
+        <span class="block text-secondary">strategy call.</span>
+      </h1>
+      <p class="mt-6 flex text-body">
+        <span class="whitespace-pre">— </span>
+        <span class="text-pretty">
+          30 minutes to talk through your business,{' '}
+          <br class="max-sm:hidden" />
+          what's slowing it down and what to do next.
+        </span>
+      </p>
+    </div>
+
+    <Booking class="lg:col-span-6 lg:row-span-2" />
+
+    <div class="space-y-12 lg:col-span-6 lg:pr-6">
+      <section>
+        <h2 class="text-h6">What happens next</h2>
+        <ol class="mt-4 space-y-3">
+          {
+            steps.map((step, i) => (
+              <li class="flex items-baseline gap-4 text-body">
+                <span aria-hidden="true" class="text-small font-medium tabular-nums">
+                  0{i + 1}
+                </span>
+                {step}
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+
+      <section>
+        <h2 class="text-h6">Prefer messages?</h2>
+        <ul class="mt-2">
+          {
+            messageLinks.map(({ icon, label, href }) => (
+              <li>
+                <a href={href} {...(href.startsWith('http') && { target: '_blank', rel: 'noopener' })} class={contactLink}>
+                  <ContactIcon name={icon} class="size-5" />
+                  <span class={contactLabel}>{label}</span>
+                  {href.startsWith('http') && (
+                    <>
+                      <Arrow direction="up-right" />
+                      <span class="sr-only">(opens in new tab)</span>
+                    </>
+                  )}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+    </div>
+  </Container>
+</BaseLayout>

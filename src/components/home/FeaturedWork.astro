@@ -1,0 +1,19 @@
+---
+import BookCall from '../ui/BookCall.astro';
+import Container from '../ui/Container.astro';
+import CaseStudyCards from '../work/CaseStudyCards.astro';
+---
+
+<section id="work" class="border-t border-primary/10 py-24 md:py-32 lg:py-40">
+  <Container class="lg:pl-30">
+    <div data-reveal class="flex flex-col items-start gap-8 md:flex-row md:items-end md:justify-between">
+      <h2 class="text-h2">
+        <span class="block">Projects</span>{' '}
+        <span class="block text-secondary">I've built</span>
+      </h2>
+      <BookCall variant="button" />
+    </div>
+
+    <CaseStudyCards />
+  </Container>
+</section>

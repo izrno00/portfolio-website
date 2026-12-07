@@ -1,0 +1,31 @@
+---
+import Arrow from './Arrow.astro';
+import { InteractiveHoverButton } from './interactive-hover-button';
+
+interface Props {
+  variant?: 'button' | 'link';
+  /** White button, for dark backgrounds */
+  inverted?: boolean;
+  class?: string;
+}
+const { variant = 'link', inverted, class: className } = Astro.props;
+const text = 'Book a call';
+const href = '/contact';
+---
+
+{
+  variant === 'button' ? (
+    <InteractiveHoverButton href={href} text={text} inverted={inverted} className={className} />
+  ) : (
+    <a
+      href={href}
+      class:list={[
+        'group inline-flex min-h-11 items-center gap-2 text-small font-medium',
+        className,
+      ]}
+    >
+      <span class="underline decoration-1 underline-offset-4 group-hover:decoration-2">{text}</span>
+      <Arrow direction="up-right" />
+    </a>
+  )
+}

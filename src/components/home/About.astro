@@ -1,0 +1,59 @@
+---
+import { Image } from "astro:assets";
+import photo from "../../assets/images/ivan-zrno-working.png";
+import BookCall from "../ui/BookCall.astro";
+import Container from "../ui/Container.astro";
+---
+
+<section id="about" class="border-t border-primary/10 py-24 md:py-32 lg:py-40">
+  <Container class="grid gap-x-6 gap-y-12 lg:grid-cols-12 lg:items-center lg:pl-30">
+    <div data-reveal class="lg:col-span-6 2xl:col-span-5">
+      <Image
+        src={photo}
+        alt="Ivan Zrno working on a laptop on a couch"
+        widths={[480, 840, 1254]}
+        sizes="(min-width: 64rem) 50vw, 100vw"
+        class="h-auto w-full rounded-2xl grayscale"
+      />
+    </div>
+
+    <div
+      data-reveal
+      style="animation-delay: 100ms"
+      class="lg:col-span-6 lg:pl-6 xl:pl-14 2xl:col-span-7"
+    >
+      <h2 class="text-h2 text-balance">
+        <span class="block">Who</span>{" "}
+        <span class="block text-secondary">you'll work with</span>
+      </h2>
+      {/* The non-breaking spaces keep a paragraph from ending on one or two stray words */}
+      <div class="mt-8 max-w-[65ch] space-y-6 text-body text-pretty md:mt-12">
+        <p>
+          I'm Ivan, a web developer from Croatia. I've been building websites
+          and software since 2022, and I've also worked in some of the home
+          service industries&nbsp;I&nbsp;now&nbsp;build&nbsp;for.
+        </p>
+        <p>
+          I saw firsthand how outdated and disorganized the admin side usually
+          is, and how much stress that puts on owners and office staff. That's a
+          big part of&nbsp;why&nbsp;I&nbsp;do&nbsp;this.
+        </p>
+        <p>
+          A website or software isn't there just to look nice or show off cool
+          animations and features. Their job is to bring in more revenue and cut
+          the repetitive and boring work that caused more headaches than you can
+          count. That's all there is to it, and that's where all my focus goes
+          when&nbsp;I&nbsp;build.
+        </p>
+        <p>
+          When you work with me, you work only with me. I handle everything from
+          the first idea and design through to launch and testing, and I'm still
+          there after launch for ongoing support. I focus on design, efficiency
+          and security, and I treat every project like I'm
+          building&nbsp;it&nbsp;for&nbsp;myself.
+        </p>
+      </div>
+      <BookCall variant="button" class="mt-8 md:mt-12" />
+    </div>
+  </Container>
+</section>

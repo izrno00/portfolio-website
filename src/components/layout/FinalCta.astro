@@ -1,0 +1,30 @@
+---
+import BookCall from '../ui/BookCall.astro';
+import Container from '../ui/Container.astro';
+import Grain from '../ui/Grain.astro';
+---
+
+{/* The last section of a page, the same on every page that has it */}
+<section class="pb-5 md:pb-8">
+  <Container>
+    <div
+      class="relative isolate overflow-hidden rounded-2xl bg-primary px-5 py-20 text-center text-balance text-white selection:bg-white selection:text-primary md:py-24"
+    >
+      {/* In the corners on small screens, on either side of the headline from lg up */}
+      <Grain class="-bottom-14 -left-8 -z-10 h-44 fill-white/5 lg:right-1/2 lg:-bottom-1/3 lg:left-auto lg:mr-96 lg:h-full" />
+      <Grain class="-top-14 -right-8 -z-10 h-44 fill-white/5 lg:-top-1/3 lg:right-auto lg:left-1/2 lg:ml-96 lg:h-full" />
+
+      <p data-reveal class="text-small font-medium tracking-[0.12em] uppercase">More work, less paperwork</p>
+      <h2 class="mt-6 text-h1">
+        <span data-reveal style="animation-delay: 100ms" class="block text-secondary">Let's get your business</span>{' '}
+        <span data-reveal style="animation-delay: 200ms" class="block">working for you.</span>
+      </h2>
+      <div data-reveal style="animation-delay: 300ms" class="mt-8 md:mt-12">
+        <BookCall variant="button" inverted />
+      </div>
+      <p data-reveal style="animation-delay: 400ms" class="mt-6 text-small">
+        No commitment. <span class="inline-block">Just a conversation about what you need.</span>
+      </p>
+    </div>
+  </Container>
+</section>

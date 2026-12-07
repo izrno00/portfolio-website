@@ -1,3 +1,12 @@
+## Read first
+
+Before you plan, write or change any code, read both of these documents in full:
+
+1. [docs/PRD.md](docs/PRD.md): what we are building, page requirements, scope and milestones
+2. [docs/UI-rules.md](docs/UI-rules.md): design rules every page and component must follow
+
+If a request conflicts with either document, point out the conflict and ask before building.
+
 ## Development
 
 When starting the dev server, use background mode:

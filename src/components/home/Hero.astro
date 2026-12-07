@@ -1,0 +1,106 @@
+---
+import { Image } from 'astro:assets';
+import portrait from '../../assets/images/ivan-zrno-portrait.webp';
+import SideRail from '../layout/SideRail.astro';
+import Arrow from '../ui/Arrow.astro';
+import BookCall from '../ui/BookCall.astro';
+import Container from '../ui/Container.astro';
+---
+
+<section class="hero relative flex flex-col overflow-x-clip lg:flex-row lg:pl-8">
+  <SideRail />
+
+  {/* On lg+ this row is as tall as the portrait, so centering the text puts it level with the face */}
+  <div class="flex flex-1 flex-col lg:flex-row lg:items-center lg:self-end">
+    <Container class="relative z-10 pt-6 md:pt-16 lg:w-auto lg:shrink-0 lg:px-0 lg:pt-0">
+      <h1 class="text-hero">
+        <span
+          class="block max-w-[8em] text-balance motion-safe:animate-rise md:max-w-none md:whitespace-nowrap"
+          >Websites that win the work.</span
+        >{' '}
+        <span
+          style="animation-delay: 120ms"
+          class="block max-w-[8em] text-balance motion-safe:animate-rise md:max-w-none md:whitespace-nowrap"
+          >Software that handles it.</span
+        >
+      </h1>
+      <div style="animation-delay: 240ms" class="motion-safe:animate-rise">
+        {/* The dash sits in its own column, so wrapped lines start under "I'm" */}
+        <p class="mt-6 flex max-w-[49ch] text-body md:max-w-none">
+          <span class="whitespace-pre">— </span>
+          <span class="text-balance md:whitespace-nowrap">
+            I'm Ivan Zrno, a web developer building websites and custom software{' '}
+            <br class="max-md:hidden" />
+            for home service businesses and startup founders.
+          </span>
+        </p>
+        <BookCall variant="button" class="mt-8" />
+      </div>
+    </Container>
+
+    <div style="animation-delay: 400ms" class="portrait motion-safe:animate-fade">
+      {/* Cropped where both shoulders meet the photo's edges, so no straight cut shows */}
+      <Image
+        src={portrait}
+        alt="Portrait of Ivan Zrno"
+        width={1760}
+        height={1630}
+        fit="cover"
+        position="top"
+        widths={[480, 768, 1024, 1440, 1760]}
+        sizes="(min-width: 64rem) 55vw, 100vw"
+        loading="eager"
+        fetchpriority="high"
+        class="h-auto max-w-none mix-blend-multiply grayscale"
+      />
+    </div>
+  </div>
+
+  <a
+    href="#services"
+    class="group absolute bottom-6 left-30 z-10 hidden min-h-11 items-center gap-2 text-small font-medium lg:inline-flex"
+  >
+    Scroll down
+    <Arrow direction="down" />
+  </a>
+</section>
+
+<style>
+  .hero {
+    --height: calc(100svh - 5rem); /* screen minus header */
+    --ratio: calc(1760 / 1630);
+    min-height: var(--height);
+  }
+
+  .portrait {
+    margin-top: auto;
+    padding-top: 1.5rem;
+  }
+
+  .portrait :global(img) {
+    width: min(100%, 60svh * var(--ratio));
+    margin-inline: auto;
+  }
+
+  @media (min-width: 64rem) {
+    .hero {
+      --height: max(34rem, 100svh - 5rem);
+    }
+
+    /* Fills the space between the headline and the screen edge */
+    .portrait {
+      flex: 1;
+      min-width: 0;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Centers the face in that space, or sits flush right when the whole photo fits.
+       The width keeps the headline clear of the face; the photo's empty left side slides under it. */
+    .portrait :global(img) {
+      --width: min((100% - 2.5rem) / 0.645, var(--height) * var(--ratio));
+      width: var(--width);
+      margin: 0 0 0 max((100% - var(--width)) / 2, 100% - var(--width));
+    }
+  }
+</style>

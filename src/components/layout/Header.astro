@@ -1,0 +1,106 @@
+---
+import { site } from '../../config/site';
+import BookCall from '../ui/BookCall.astro';
+import Container from '../ui/Container.astro';
+import Logo from '../ui/Logo.astro';
+import NavLink from '../ui/NavLink.astro';
+
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const current = (href: string) => (href === path ? 'page' : undefined);
+// The contact page is where these links lead
+const showBookCall = path !== '/contact';
+---
+
+<header class="relative z-10">
+  <Container class="flex h-20 items-center">
+    {/* Fixed logo width on lg+ lines the nav up with the hero headline */}
+    <a
+      href="/"
+      aria-label={site.name}
+      class="inline-flex min-h-11 min-w-11 items-center md:mr-8 lg:mr-0 lg:w-22 lg:shrink-0"
+    >
+      <Logo />
+    </a>
+
+    <nav aria-label="Main" class="hidden md:block">
+      <ul class="flex gap-8">
+        {
+          site.nav.map(({ label, href }) => (
+            <li>
+              <NavLink href={href} aria-current={current(href)}>{label}</NavLink>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    {showBookCall && <BookCall class="ml-auto max-md:hidden" />}
+
+    <button
+      type="button"
+      data-menu-open
+      aria-haspopup="dialog"
+      class="ml-auto min-h-11 min-w-11 cursor-pointer text-right text-small font-medium md:hidden"
+      >Menu</button
+    >
+  </Container>
+</header>
+
+{/* Native modal dialog: traps focus and closes on Esc without extra code */}
+<dialog
+  id="mobile-menu"
+  aria-label="Menu"
+  class="m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto bg-tertiary text-primary"
+>
+  <div class="flex min-h-full flex-col px-5 pb-8">
+    <div class="flex h-20 shrink-0 items-center justify-between">
+      <Logo />
+      <button
+        type="button"
+        data-menu-close
+        class="min-h-11 min-w-11 cursor-pointer text-right text-small font-medium">Close</button
+      >
+    </div>
+    <nav aria-label="Mobile" class="my-auto py-8">
+      <ul class="flex flex-col gap-4">
+        {
+          site.nav.map(({ label, href }) => (
+            <li>
+              <a
+                href={href}
+                aria-current={current(href)}
+                class="inline-flex min-h-11 items-center text-h2 underline-offset-8 aria-[current=page]:underline aria-[current=page]:decoration-1"
+              >
+                {label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    {showBookCall && <BookCall variant="button" class="self-start" />}
+  </div>
+</dialog>
+
+<style is:global>
+  html:has(#mobile-menu[open]) {
+    overflow: hidden;
+  }
+</style>
+
+<script>
+  const menu = document.querySelector<HTMLDialogElement>('#mobile-menu')!;
+
+  document.querySelector('[data-menu-open]')!.addEventListener('click', () => menu.showModal());
+  document.querySelector('[data-menu-close]')!.addEventListener('click', () => menu.close());
+
+  // Same-page links such as /#work don't reload, so close the menu by hand.
+  menu.addEventListener('click', (event) => {
+    if ((event.target as Element).closest('a')) menu.close();
+  });
+
+  // An open modal blocks the page behind it, so close it once the inline nav appears.
+  matchMedia('(min-width: 48rem)').addEventListener('change', (event) => {
+    if (event.matches) menu.close();
+  });
+</script>

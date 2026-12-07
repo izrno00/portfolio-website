@@ -1,0 +1,43 @@
+---
+import { site } from '../../config/site';
+import ContactIcon from '../ui/ContactIcon.astro';
+import Container from '../ui/Container.astro';
+import Logo from '../ui/Logo.astro';
+import NavLink from '../ui/NavLink.astro';
+---
+
+<footer class="pt-4 pb-8">
+  <Container class="flex flex-col md:flex-row md:flex-wrap md:items-center">
+    {/* Same logo width as in the header, so both navs line up */}
+    <a
+      href="/"
+      aria-label={site.name}
+      class="inline-flex min-h-11 min-w-11 items-center self-start md:mr-8 lg:mr-0 lg:w-22"
+    >
+      <Logo />
+    </a>
+
+    <nav aria-label="Footer">
+      <ul class="flex flex-wrap gap-x-4 sm:gap-x-6 xl:gap-x-8">
+        {site.nav.map(({ label, href }) => <li><NavLink href={href}>{label}</NavLink></li>)}
+      </ul>
+    </nav>
+
+    <ul class="flex flex-wrap gap-x-6 md:w-full lg:ml-auto lg:w-auto xl:gap-x-8">
+      {
+        site.contact.map(({ icon, label, href }) => (
+          <li class="max-sm:first:w-full">
+            <NavLink href={href}>
+              <ContactIcon name={icon} class="mr-2 size-4" />
+              {label}
+            </NavLink>
+          </li>
+        ))
+      }
+    </ul>
+
+    <p class="mt-4 text-small md:w-full lg:mt-0 lg:ml-8 lg:w-auto xl:ml-16">
+      © {new Date().getFullYear()} {site.name}
+    </p>
+  </Container>
+</footer>

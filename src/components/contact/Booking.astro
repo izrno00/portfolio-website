@@ -1,0 +1,376 @@
+---
+import { ArrowLeft, ChevronDown, ChevronLeft, ChevronRight, Clock, Globe } from 'lucide-react';
+import googleMeet from '../../assets/images/google-meet.svg';
+import { site } from '../../config/site';
+import { InteractiveHoverButton } from '../ui/interactive-hover-button';
+
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+
+const fields = [
+  { name: 'name', label: 'Name', type: 'text', error: 'Please enter your name' },
+  { name: 'email', label: 'Email', type: 'email', error: 'Please enter a valid email' },
+] as const;
+
+const icon = { className: 'size-4 shrink-0', strokeWidth: 1.5, 'aria-hidden': true };
+// Steps share one grid cell, so from sm up the panel is always as tall as the tallest one and never jumps
+const step = 'col-start-1 row-start-1 min-w-0';
+const hiddenStep = `${step} invisible max-sm:hidden`;
+const iconButton =
+  'inline-flex size-11 cursor-pointer items-center justify-center rounded-full hover:bg-primary/10 disabled:invisible';
+// Beside the step's heading, with the arrow on the panel's left edge
+const backButton = `${iconButton} absolute -top-1.5 -left-3.5`;
+const input =
+  'mt-2 block w-full rounded-sm border border-primary/10 bg-white px-4 py-3 text-body focus:border-primary';
+const textLink = 'font-medium underline decoration-1 underline-offset-4 hover:decoration-2';
+---
+
+<section
+  id="booking"
+  aria-label="Book a call"
+  class:list={['rounded-2xl border border-primary/10 bg-white p-5 md:p-8', className]}
+>
+  <div class="flex flex-wrap items-center gap-x-6 border-b border-primary/10 pb-3 text-small font-medium md:pb-5">
+    <p class="flex min-h-11 items-center gap-2"><Clock {...icon} /> 30 min</p>
+    <p class="flex min-h-11 items-center gap-2">
+      <img src={googleMeet.src} alt="" width="20" height="20" /> Google Meet
+    </p>
+    <label class="relative flex min-h-11 items-center gap-2 sm:max-lg:ml-auto xl:ml-auto">
+      <Globe {...icon} />
+      <span class="sr-only">Time zone</span>
+      <select
+        data-zone
+        class="field-sizing-content min-h-11 max-w-56 cursor-pointer appearance-none rounded-sm bg-transparent pr-6"
+      ></select>
+      <ChevronDown {...icon} className="pointer-events-none absolute right-0 size-4" />
+    </label>
+  </div>
+
+  <div class="mx-auto mt-6 grid max-w-lg md:mt-8">
+    <div data-step="day" class={step}>
+      <h2 tabindex="-1" class="text-center text-h5 outline-none">Select a day</h2>
+      <div class="mt-4">
+        <div class="flex items-center justify-center gap-2">
+          <button type="button" data-month="-1" aria-label="Previous month" class={iconButton} disabled>
+            <ChevronLeft {...icon} />
+          </button>
+          <p data-month-label aria-live="polite" class="min-w-40 text-center text-body font-medium"></p>
+          <button type="button" data-month="1" aria-label="Next month" class={iconButton} disabled>
+            <ChevronRight {...icon} />
+          </button>
+        </div>
+        <div data-days class="mt-4 grid grid-cols-7 justify-items-center gap-y-1 text-small max-sm:-mx-2"></div>
+        <p data-load-status role="status" class="mt-4 text-center text-small">Loading open days…</p>
+        <p data-load-error hidden class="mt-4 text-center text-small">
+          The open days didn't load. <a href={site.calendlyUrl} class={textLink}>Book on Calendly</a> instead.
+        </p>
+        <noscript>
+          <p class="mt-4 text-center text-small">
+            <a href={site.calendlyUrl} class={textLink}>Book on Calendly</a>
+          </p>
+        </noscript>
+      </div>
+    </div>
+
+    <div data-step="time" class={hiddenStep}>
+      <div class="relative text-center">
+        <button type="button" data-back aria-label="Back to days" class={backButton}><ArrowLeft {...icon} /></button>
+        <h2 tabindex="-1" class="text-h5 outline-none">Select a time</h2>
+        <p data-day-label class="mt-1 text-body"></p>
+      </div>
+      <ul data-times class="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-3"></ul>
+    </div>
+
+    <div data-step="details" class={hiddenStep}>
+      <div class="relative text-center">
+        <button type="button" data-back aria-label="Back to times" class={backButton}><ArrowLeft {...icon} /></button>
+        <h2 tabindex="-1" class="text-h5 outline-none">Your details</h2>
+        <p data-time-label class="mt-1 text-body text-balance"></p>
+      </div>
+      <form novalidate class="mt-6 grid gap-6 sm:grid-cols-2">
+        {
+          fields.map(({ name, label, type, error }) => (
+            <div>
+              <label for={name} class="text-small font-medium">
+                {label}
+              </label>
+              <input
+                id={name}
+                name={name}
+                type={type}
+                required
+                pattern={type === 'email' ? '\\S+@\\S+\\.\\S+' : '.*\\S.*'}
+                autocomplete={name}
+                aria-describedby={`${name}-error`}
+                class={input}
+              />
+              <p id={`${name}-error`} hidden class="mt-2 text-small">
+                ⚠ {error}
+              </p>
+            </div>
+          ))
+        }
+        <div class="sm:col-span-2">
+          <label for="notes" class="text-small font-medium">Additional notes</label>
+          <textarea
+            id="notes"
+            name="notes"
+            rows="5"
+            placeholder="Please share anything that will help me prepare for our meeting"
+            class:list={[input, 'resize-y placeholder:text-secondary']}></textarea>
+          <p class="mt-4 text-small text-pretty">
+            {site.name} uses Calendly to schedule this booking. Calendly processes your details on their behalf.{' '}
+            <a href="https://calendly.com/legal/privacy-notice" target="_blank" rel="noopener" class={textLink}
+              >Calendly Privacy Policy<span class="sr-only">&nbsp;(opens in new tab)</span></a
+            >
+          </p>
+        </div>
+        {/* Hidden from people, so only spam bots tick it */}
+        <input type="checkbox" name="botcheck" tabindex="-1" aria-hidden="true" class="hidden" />
+        <div class="sm:col-span-2">
+          <InteractiveHoverButton type="submit" text="Book call" className="max-sm:w-full" />
+          <p data-sending hidden class="mt-4 text-small">Booking your call…</p>
+          <div role="alert">
+            <p data-book-error hidden class="mt-4 text-small">
+              ⚠ This time couldn't be booked. Go back and pick another one, or{' '}
+              <a data-book-fallback href={site.calendlyUrl} class={textLink}>book on Calendly</a>.
+            </p>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <div data-step="done" class:list={[hiddenStep, 'self-center text-center']}>
+      <h2 tabindex="-1" class="text-h3 text-balance outline-none">Your call is booked</h2>
+      <p class="mx-auto mt-4 max-w-[40ch] text-body text-pretty">
+        <span data-time-label></span>. The invite with the Google Meet link is on its way to your inbox.
+      </p>
+      <a href="/" class:list={['mt-6 inline-flex min-h-11 items-center text-small', textLink]}>Back to homepage</a>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { site } from '../../config/site';
+
+  const root = document.querySelector<HTMLElement>('#booking')!;
+  const find = <T extends HTMLElement>(selector: string) => root.querySelector<T>(selector)!;
+  const zone = find<HTMLSelectElement>('[data-zone]');
+  const form = find<HTMLFormElement>('form');
+
+  // The visitor's choices. They decide which step is shown.
+  let day = '';
+  let time = '';
+  let booked = false;
+
+  /** All open times, and the same times grouped by day (YYYY-MM-DD) in the chosen time zone */
+  let times: string[] = [];
+  let days: Record<string, string[]> = {};
+  let today = '';
+  /** First day of the month on screen, in UTC like all calendar dates here */
+  let month = new Date();
+  let shownStep = 'day';
+
+  const localZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  for (const name of new Set([localZone, ...Intl.supportedValuesOf('timeZone')])) {
+    zone.add(new Option(name.replaceAll('_', ' '), name, name === localZone, name === localZone));
+  }
+
+  // Visitors in the Americas get 2:30 pm and weeks from Sunday, everyone else 14:30 and weeks from Monday.
+  const american = /^(America\/|Pacific\/Honolulu)/.test(localZone);
+  const locale = american ? 'en-US' : 'en-GB';
+  const weekStart = american ? 0 : 1;
+
+  const formatDay = (date: Date, timeZone = 'UTC') =>
+    date.toLocaleDateString(locale, { weekday: 'long', month: 'long', day: 'numeric', timeZone });
+  const formatTime = (date: Date) =>
+    date.toLocaleTimeString(locale, { hour: 'numeric', minute: '2-digit', timeZone: zone.value }).toLowerCase();
+
+  function groupTimes() {
+    // Swedish dates are written YYYY-MM-DD
+    const format = new Intl.DateTimeFormat('sv-SE', { timeZone: zone.value });
+    today = format.format(new Date());
+    days = {};
+    for (const start of times) (days[format.format(new Date(start))] ??= []).push(start);
+  }
+
+  function showMonthOf(date: string) {
+    month = new Date(`${date.slice(0, 7)}-01`);
+  }
+
+  function button(text: string, className: string, onClick: () => void) {
+    const element = document.createElement('button');
+    element.type = 'button';
+    element.textContent = text;
+    element.className = `cursor-pointer font-medium hover:bg-primary hover:text-white ${className}`;
+    element.addEventListener('click', onClick);
+    return element;
+  }
+
+  function renderDays() {
+    const nextMonth = new Date(Date.UTC(month.getUTCFullYear(), month.getUTCMonth() + 1));
+    const lastDay = Object.keys(days).at(-1) ?? '';
+    find('[data-month-label]').textContent = month.toLocaleDateString(locale, {
+      month: 'long',
+      year: 'numeric',
+      timeZone: 'UTC',
+    });
+    find<HTMLButtonElement>('[data-month="-1"]').disabled = month.toISOString().slice(0, 7) <= today.slice(0, 7);
+    find<HTMLButtonElement>('[data-month="1"]').disabled = lastDay < nextMonth.toISOString().slice(0, 10);
+
+    const cells: HTMLElement[] = [];
+    for (let i = 0; i < 7; i++) {
+      const name = document.createElement('span');
+      // January 1, 2023 was a Sunday
+      name.textContent = new Date(Date.UTC(2023, 0, 1 + weekStart + i)).toLocaleDateString(locale, {
+        weekday: 'short',
+        timeZone: 'UTC',
+      });
+      name.ariaHidden = 'true';
+      name.className = 'pb-2 font-medium';
+      cells.push(name);
+    }
+    for (const date = new Date(month); date < nextMonth; date.setUTCDate(date.getUTCDate() + 1)) {
+      const key = date.toISOString().slice(0, 10);
+      const number = String(date.getUTCDate());
+      let cell: HTMLElement;
+      if (days[key]) {
+        cell = button(number, 'bg-primary/10', () => {
+          day = key;
+          render();
+        });
+        cell.ariaLabel = formatDay(date);
+      } else {
+        cell = document.createElement('span');
+        cell.textContent = number;
+        cell.ariaHidden = 'true';
+        cell.className = 'text-secondary';
+      }
+      cell.className += ' relative flex aspect-square w-full max-w-11 items-center justify-center rounded-full tabular-nums';
+      // A dot marks today
+      if (key === today) {
+        cell.className += ' after:absolute after:bottom-1.5 after:size-1 after:rounded-full after:bg-current';
+      }
+      if (number === '1') cell.style.gridColumnStart = String(((date.getUTCDay() - weekStart + 7) % 7) + 1);
+      cells.push(cell);
+    }
+    find('[data-days]').replaceChildren(...cells);
+  }
+
+  function renderTimes() {
+    if (day) find('[data-day-label]').textContent = formatDay(new Date(day));
+    find('[data-times]').replaceChildren(
+      ...(days[day] ?? []).map((start) => {
+        const item = document.createElement('li');
+        item.append(
+          button(formatTime(new Date(start)), 'min-h-11 w-full rounded-full border border-primary/30 text-small', () => {
+            time = start;
+            render();
+          }),
+        );
+        return item;
+      }),
+    );
+  }
+
+  function renderChosenTime() {
+    if (!time) return;
+    const start = new Date(time);
+    const end = new Date(start.getTime() + 30 * 60_000);
+    const text = `${formatDay(start, zone.value)}, ${formatTime(start)} – ${formatTime(end)}`;
+    for (const label of root.querySelectorAll('[data-time-label]')) label.textContent = text;
+    find<HTMLAnchorElement>('[data-book-fallback]').href = `${site.calendlyUrl}/${time}`;
+  }
+
+  function render() {
+    renderDays();
+    renderTimes();
+    renderChosenTime();
+
+    const step = booked ? 'done' : time ? 'details' : day ? 'time' : 'day';
+    if (step === shownStep) return;
+    shownStep = step;
+    find('[data-book-error]').hidden = true;
+    for (const element of root.querySelectorAll<HTMLElement>('[data-step]')) {
+      for (const name of ['invisible', 'max-sm:hidden']) element.classList.toggle(name, element.dataset.step !== step);
+    }
+    find(`[data-step="${step}"] h2`).focus();
+  }
+
+  zone.addEventListener('change', () => {
+    groupTimes();
+    // The chosen time can fall on another day in the new time zone
+    if (time) day = Object.keys(days).find((key) => days[key].includes(time)) ?? '';
+    else if (!days[day]) day = '';
+    render();
+  });
+
+  for (const element of root.querySelectorAll<HTMLElement>('[data-month]')) {
+    element.addEventListener('click', () => {
+      month.setUTCMonth(month.getUTCMonth() + Number(element.dataset.month));
+      render();
+    });
+  }
+
+  for (const element of root.querySelectorAll('[data-back]')) {
+    element.addEventListener('click', () => {
+      if (time) time = '';
+      else day = '';
+      render();
+    });
+  }
+
+  const inputs = [...form.querySelectorAll<HTMLInputElement>('input[required]')];
+
+  function showError(input: HTMLInputElement, invalid: boolean) {
+    input.ariaInvalid = String(invalid);
+    find(`#${input.id}-error`).hidden = !invalid;
+  }
+  for (const input of inputs) input.addEventListener('input', () => showError(input, false));
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    for (const input of inputs) showError(input, !input.validity.valid);
+    const firstInvalid = inputs.find((input) => !input.validity.valid);
+    if (firstInvalid) return firstInvalid.focus();
+
+    // Nothing can be changed or sent twice while the booking is on its way
+    root.inert = true;
+    find('[data-sending]').hidden = false;
+    find('[data-book-error]').hidden = true;
+    const response = await fetch('/api/booking', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ...Object.fromEntries(new FormData(form)), time, timeZone: zone.value }),
+    }).catch(() => null);
+    root.inert = false;
+    find('[data-sending]').hidden = true;
+
+    if (response?.ok) {
+      booked = true;
+      render();
+    } else {
+      find('[data-book-error]').hidden = false;
+      find('[type="submit"]').focus();
+    }
+  });
+
+  groupTimes();
+  showMonthOf(today);
+  renderDays();
+
+  try {
+    const response = await fetch('/api/booking');
+    if (!response.ok) throw new Error(String(response.status));
+    times = await response.json();
+    groupTimes();
+    if (times.length) showMonthOf(Object.keys(days)[0]);
+    find('[data-load-status]').textContent = times.length ? '' : 'No open days right now.';
+    renderDays();
+  } catch {
+    find('[data-load-status]').textContent = '';
+    find('[data-load-error]').hidden = false;
+  }
+</script>

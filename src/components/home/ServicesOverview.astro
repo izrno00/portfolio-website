@@ -1,0 +1,76 @@
+---
+import { Lightbulb, MousePointerClick, Workflow } from 'lucide-react';
+import BookCall from '../ui/BookCall.astro';
+import Container from '../ui/Container.astro';
+import Grain from '../ui/Grain.astro';
+
+const services = [
+  {
+    icon: MousePointerClick,
+    name: 'Websites',
+    title: 'Win the work.',
+    text: 'A website that helps the right people find you on Google, tells them what you do in a few seconds, and makes it effortless to call or ask for a quote. Simplicity over heavy design and fancy animations will turn more visitors into potential customers.',
+    tags: ['Conversion rate optimization', 'SEO foundations'],
+  },
+  {
+    icon: Workflow,
+    name: 'Custom software',
+    title: 'Handle the work.',
+    text: 'Custom CRMs, dashboards, and automations built around how your business actually works. No more typing the same details into three places, chasing unpaid invoices, or doing paperwork at night. Run your business from one place and book more jobs without hiring another office person.',
+    tags: ['Workflow automation', 'CRMs & dashboards', 'AI features'],
+  },
+  {
+    icon: Lightbulb,
+    name: 'SaaS development',
+    title: 'Prove the idea.',
+    text: 'Got an idea for an app? We figure out the smallest version worth building as simply and efficiently as possible, without overpriced, unnecessary features that take months to build so you can verify and improve your idea with real users before we commit to building the rest.',
+    tags: ['MVP scoping', 'Product launch'],
+  },
+];
+---
+
+{/* The top line gives the hero portrait an edge to stand on */}
+<section id="services" class="border-t border-primary/10 py-24 md:py-32 lg:py-40">
+  {/* The left padding on lg+ lines the section up with the hero headline */}
+  <Container class="lg:pl-30">
+    <div data-reveal class="flex flex-col items-start gap-8 md:flex-row md:items-end md:justify-between">
+      <h2 class="text-h2">
+        <span class="block">Results</span>{' '}
+        <span class="block text-secondary">I help you achieve</span>
+      </h2>
+      <BookCall variant="button" />
+    </div>
+
+    <ul class="mt-8 grid gap-4 md:mt-12 lg:grid-cols-3">
+      {
+        services.map(({ icon: Icon, name, title, text, tags }, i) => (
+          <li
+            data-reveal
+            style={`animation-delay: ${(i + 1) * 100}ms`}
+            class="group relative grid gap-y-8 overflow-hidden rounded-2xl border border-primary/10 bg-white p-6 lg:row-span-2 lg:grid-rows-subgrid xl:p-8"
+          >
+            <Grain class="-top-14 -right-8 h-44 fill-primary/5 transition-transform duration-500 ease-out-soft motion-safe:group-hover:rotate-12" />
+
+            <div class="relative">
+              <div class="flex items-start justify-between">
+                <Icon className="size-6" strokeWidth={1.5} />
+                <span aria-hidden="true" class="text-small tabular-nums">
+                  0{i + 1}
+                </span>
+              </div>
+              <p class="mt-12 text-small font-medium">{name}</p>
+              <h3 class="mt-2 text-h5">{title}</h3>
+              <p class="mt-4 max-w-[65ch] text-body text-pretty">{text}</p>
+            </div>
+            {/* Its own subgrid row, so the tags start level in all three cards */}
+            <ul class="relative flex flex-wrap content-start gap-2">
+              {tags.map((tag) => (
+                <li class="rounded-full border border-primary/10 px-3 py-1 text-small">{tag}</li>
+              ))}
+            </ul>
+          </li>
+        ))
+      }
+    </ul>
+  </Container>
+</section>
