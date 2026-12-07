@@ -93,7 +93,7 @@ The site presents three services. **Ivan writes the service copy (deliverables, 
 - Header: logo at left with the nav beside it; **"Book a Call ↗"** underlined link at right.
 - Left **vertical side rail**: rotated text **"Web Developer"** at top, a thin vertical line, **"2022"** at bottom (the year Ivan started).
 - Headline (the page's `h1`): **"Websites that win the work. Software that handles it."** Large, semi-bold (600), tight tracking, on two lines, one sentence per line (four lines on phones).
-- Supporting line under the headline, using the reference's em-dash pattern: **"— I'm Ivan Zrno, a web developer building websites and custom software for home service businesses and startup founders."** From `md` up it breaks after "software".
+- Supporting line under the headline, using the reference's em-dash pattern: **"— I'm Ivan Zrno, a web developer building websites and custom software for service businesses and startup founders."** From `md` up it breaks after "software".
 - Primary CTA: **Book a Call** button (to `/contact`), with a → on hover.
 - **"Scroll down ↓"** link at bottom-left, anchored to the next section.
 - Right side: the black-and-white portrait, large, anchored to the bottom edge of the hero.

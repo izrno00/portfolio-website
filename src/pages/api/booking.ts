@@ -18,7 +18,8 @@ async function calendly(path: string, body?: object) {
 }
 
 const failed = (error: unknown) => {
-  console.error(error);
+  // One line, so Cloudflare's logs keep Calendly's reason in a single entry
+  console.error(error instanceof Error ? error.message : error);
   return new Response(null, { status: 502 });
 };
 
