@@ -6,6 +6,8 @@ import tailwindcss from '@tailwindcss/vite';
 import netlify from '@astrojs/netlify';
 import react from '@astrojs/react';
 
+import cloudflare from '@astrojs/cloudflare';
+
 // https://astro.build/config
 export default defineConfig({
   vite: {
@@ -15,7 +17,7 @@ export default defineConfig({
   integrations: [react()],
 
   // Only src/pages/api runs on the server. Images are still optimized at build time.
-  adapter: netlify({ imageCDN: false, devFeatures: false }),
+  adapter: cloudflare({ imageService: 'compile' }),
 
   env: {
     schema: {
