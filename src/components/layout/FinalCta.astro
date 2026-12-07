@@ -1,34 +1,14 @@
 ---
 import BookCall from '../ui/BookCall.astro';
 import Container from '../ui/Container.astro';
-import Logo from '../ui/Logo.astro';
-
-// TEMPORARY: two decoration options to compare. Remove the prop once one is chosen.
-interface Props {
-  decor?: 'mark' | 'split';
-}
-const { decor = 'mark' } = Astro.props;
 ---
 
 {/* The last section of a page, the same on every page that has it */}
 <section class="pb-5 md:pb-8">
   <Container>
     <div
-      class="relative isolate overflow-hidden rounded-2xl bg-primary px-5 py-20 text-center text-balance text-white selection:bg-white selection:text-primary md:py-24"
+      class="rounded-2xl bg-primary px-5 py-20 text-center text-balance text-white selection:bg-white selection:text-primary md:py-24"
     >
-      {
-        decor === 'mark' ? (
-          /* One large pale mark, cropped by the bottom-right corner on small screens and by the right edge from lg up */
-          <Logo class="absolute -right-12 -bottom-16 -z-10 size-56 fill-white/5 lg:top-1/2 lg:right-auto lg:bottom-auto lg:left-1/2 lg:ml-96 lg:size-160 lg:-translate-y-1/2" />
-        ) : (
-          /* The I and the Z on either side of the headline, cropped by the panel's edges */
-          <>
-            <Logo part="i" class="absolute -bottom-14 left-6 -z-10 h-44 w-auto fill-white/5 lg:right-1/2 lg:-bottom-1/4 lg:left-auto lg:mr-96 lg:h-full" />
-            <Logo part="z" class="absolute -top-14 -right-10 -z-10 h-44 w-auto fill-white/5 lg:-top-1/4 lg:right-auto lg:left-1/2 lg:ml-96 lg:h-full" />
-          </>
-        )
-      }
-
       <p data-reveal class="text-small font-medium tracking-[0.12em] uppercase">More work, less paperwork</p>
       <h2 class="mt-6 text-h1">
         <span data-reveal style="animation-delay: 100ms" class="block text-secondary">Let's get your business</span>{' '}

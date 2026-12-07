@@ -2,17 +2,13 @@
 import { logo } from '../../lib/logo';
 
 interface Props {
-  /** Sizing and fill classes. Defaults to the 24px header/footer size in the text color. */
+  /** Sizing classes. Defaults to the 24px header/footer size, where the mark is pixel-sharp. */
   class?: string;
-  /** Draw only one letter, e.g. for decoration */
-  part?: 'i' | 'z';
 }
-const { class: className = 'size-6', part } = Astro.props;
-const viewBox = part ? logo[part].viewBox : logo.viewBox;
-const paths = part ? [logo[part].d] : [logo.i.d, logo.z.d];
+const { class: className = 'size-6' } = Astro.props;
 ---
 
-{/* The IZ monogram. Takes the surrounding text color unless a fill class is given. */}
-<svg aria-hidden="true" viewBox={viewBox} fill="currentColor" class:list={['shrink-0', className]}>
-  {paths.map((d) => <path d={d} />)}
+{/* The IZ monogram. Takes the surrounding text color. */}
+<svg aria-hidden="true" viewBox={logo.viewBox} fill="currentColor" class:list={['shrink-0', className]}>
+  {logo.paths.map((d) => <path d={d} />)}
 </svg>

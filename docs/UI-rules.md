@@ -11,7 +11,7 @@ The reference is the hero screenshot Ivan provided: a light grey page, a large h
 ## 1. Design principles
 
 1. **Monochrome.** Four colors, no accent color. Hierarchy comes from size, weight and spacing, never from color.
-2. **Typography first.** Big, semi-bold headlines do the visual work. No decorative illustrations, gradients, blobs or patterns. The only exceptions are the pale circle on service cards (§6.4) and the pale logo decoration in the final CTA (§6.8).
+2. **Typography first.** Big, semi-bold headlines do the visual work. No decorative illustrations, gradients, blobs or patterns. The only exception is the pale circle on service cards (§6.4).
 3. **Generous whitespace.** When unsure, add space. Sections breathe.
 4. **Quiet UI, loud content.** Nav and labels are small and understated so headlines and work visuals stand out.
 5. **One clear action per view.** "Book a Call" is the primary action. Don't compete with it.
@@ -31,7 +31,7 @@ The reference is the hero screenshot Ivan provided: a light grey page, a large h
 | `white` | `#FFFFFF` | `bg-white`, `text-white` | Cards, alternate sections, text on `bg-primary` |
 
 - **MUST NOT** use any other color in the UI: no Tailwind palette colors (`gray-500`, `blue-600`), no arbitrary hex (`text-[#333]`).
-- Borders and dividers: `border-primary/10` (hairline) or `border-secondary/40`. Opacity variants of the tokens are fine for **borders, lines, the service card circle, the final CTA's logo decoration and the booking panel's days (§6.9) only**.
+- Borders and dividers: `border-primary/10` (hairline) or `border-secondary/40`. Opacity variants of the tokens are fine for **borders, lines, the service card circle and the booking panel's days (§6.9) only**.
 - **The only exceptions:** case study imagery and the Google Meet icon in the booking panel are shown in **full color**.
 - Error states in forms use `primary` plus an icon or text (e.g. "⚠ Please enter a valid email"), not red.
 
@@ -284,7 +284,7 @@ Default heading block, used consistently:
 - `FinalCta.astro`: the last section before the footer, the same on every page that has it.
 - A `bg-primary` panel with `rounded-2xl` corners and the normal edge padding around it. Everything inside is centered.
 - The headline is an `h2` in `text-h1`: first line `text-secondary`, second line white. `text-secondary` on `#222` (about 3.8:1) is allowed for large text only.
-- Two pale logo grains (`fill-white/5`), cropped by the panel's edges. From `md` up they stay clear of the text.
+- No background decoration: just the panel and its text.
 - The text rises in line by line (§8).
 
 ### 6.9 Booking panel
